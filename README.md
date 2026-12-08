@@ -4,6 +4,11 @@
 
 Grupo 44 — Projeto de Algoritmos (2026.2), módulo de programação dinâmica.
 
+- Giovanni Dornelas — 232002664
+- André Meyer — 231011097
+
+Gravação: 
+
 Dada uma sequência de números, o programa devolve a maior subsequência estritamente crescente. Os números escolhidos precisam manter a ordem original, mas não precisam estar lado a lado.
 
 Em `3 1 4 2 5`, uma resposta é `3 4 5`. O `1` e o `2` ficam de fora. `1 2 5` e `1 4 5` também têm tamanho 3. O programa devolve uma delas.
