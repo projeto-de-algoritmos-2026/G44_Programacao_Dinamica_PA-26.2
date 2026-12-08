@@ -7,7 +7,7 @@ Grupo 44 — Projeto de Algoritmos (2026.2), módulo de programação dinâmica.
 - Giovanni Dornelas — 232002664
 - André Meyer — 231011097
 
-Gravação: 
+Gravação: https://youtu.be/By89kcP3aSI
 
 Dada uma sequência de números, o programa devolve a maior subsequência estritamente crescente. Os números escolhidos precisam manter a ordem original, mas não precisam estar lado a lado.
 
