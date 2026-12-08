@@ -82,7 +82,8 @@ def obter_valores(opcoes: argparse.Namespace) -> list[int]:
     if opcoes.arquivo and opcoes.numeros:
         raise ValueError("Use os números no comando ou um arquivo, não os dois.")
     if opcoes.arquivo:
-        texto = open(opcoes.arquivo, encoding="utf-8").read()
+        with open(opcoes.arquivo, encoding="utf-8") as arquivo:
+            texto = arquivo.read()
         pedacos = texto.split()
         if not pedacos:
             raise ValueError(f"Nenhum número em {opcoes.arquivo}.")

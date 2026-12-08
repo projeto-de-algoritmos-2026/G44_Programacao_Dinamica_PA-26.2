@@ -48,7 +48,7 @@ O `4` é maior que o `3`, então a sequência que terminava no `3` cresce e pass
 
 O maior valor da coluna tamanho está na posição 4. A coluna "vem de" aponta `4 → 2 → 0`, ou seja, os valores `5`, `4`, `3`. Na ordem original: `3 4 5`.
 
-O `2` também forma uma sequência de tamanho 2 (`1 2`). Ela perde porque 2 é menor que 3.
+O `2` também forma uma sequência de tamanho 2 (`1 2`), e o `5` poderia continuar qualquer uma das duas. É um empate: o laço visita a posição 2 antes da posição 3, e só um tamanho estritamente maior troca o `anterior` já escolhido. Por isso `anterior[4]` fica 2 e a resposta é `3 4 5`, não `1 2 5`.
 
 ### Complexidade
 
@@ -58,7 +58,7 @@ O laço de fora percorre as `n` posições. O de dentro olha só as anteriores. 
 - Espaço: Θ(n), para as listas `comprimento` e `anterior`
 - Reconstruir a subsequência: Θ(n), no pior caso ela usa a sequência inteira
 
-A força bruta monta cada um dos `2^n` subconjuntos e testa se está crescente. Ela confere a resposta em sequências curtas. A partir de `n = 20` essa conferência já passa de um milhão de subconjuntos.
+A força bruta monta cada um dos `2^n` subconjuntos e testa se está crescente. Montar e testar um subconjunto custa até `n` passos, então o tempo é Θ(n · 2^n). Ela confere a resposta em sequências curtas. A partir de `n = 20` essa conferência já passa de um milhão de subconjuntos.
 
 ### Como executar
 
@@ -71,6 +71,8 @@ python3 main.py 3 1 4 2 5 --mostrar-tabela
 python3 main.py --arquivo exemplos/precos.txt --mostrar-tabela
 python3 experimentos.py
 ```
+
+No Windows, troque `python3` por `python` (ou `py`).
 
 `exemplos/precos.txt` tem os preços `100 90 95 110 105 120`. A subsequência é `90 95 110 120`. O `100` fica de fora: `100 110 120` só chega ao tamanho 3.
 
@@ -108,7 +110,7 @@ Quando `n` dobra, a quantidade de pares quadruplica e a razão do tempo fica per
 | arquivo | papel |
 | --- | --- |
 | `subsequencia.py` | a tabela, a reconstrução e a força bruta |
-| `main.py` | linha de comando e o exemplo comentado |
+| `main.py` | linha de comando e a demonstração (`--demo`) com os dois exemplos |
 | `experimentos.py` | comparação e crescimento do tempo |
 | `testes.py` | o exemplo de mão e a conferência com a força bruta |
 | `exemplos/precos.txt` | os preços do segundo exemplo |

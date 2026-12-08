@@ -2,10 +2,18 @@
 
 from __future__ import annotations
 
+import contextlib
+import io
 import random
 import unittest
 
-from subsequencia import maior_por_forca_bruta, maior_subsequencia_crescente
+import main
+from subsequencia import (
+    formatar_resultado,
+    formatar_tabela,
+    maior_por_forca_bruta,
+    maior_subsequencia_crescente,
+)
 
 
 class TesteSubsequencia(unittest.TestCase):
@@ -50,6 +58,35 @@ class TesteSubsequencia(unittest.TestCase):
             self.assertEqual(len(resultado.subsequencia), resultado.tamanho)
             self.assertTrue(_crescente(resultado.subsequencia))
             self.assertTrue(_eh_subsequencia(resultado.subsequencia, valores))
+
+
+class TesteSaida(unittest.TestCase):
+    def test_formatar_resultado(self) -> None:
+        resultado = maior_subsequencia_crescente([3, 1, 4, 2, 5])
+        self.assertEqual(
+            formatar_resultado(resultado), "Tamanho: 3\nSubsequência: 3 4 5"
+        )
+        vazio = maior_subsequencia_crescente([])
+        self.assertEqual(
+            formatar_resultado(vazio), "Tamanho: 0\nSubsequência: (vazia)"
+        )
+
+    def test_formatar_tabela(self) -> None:
+        linhas = formatar_tabela(maior_subsequencia_crescente([3, 1, 4])).splitlines()
+        self.assertEqual(linhas[0], "i  valor  tamanho  vem de")
+        self.assertEqual(linhas[1].split(), ["0", "3", "1", "-"])
+        self.assertEqual(linhas[3].split(), ["2", "4", "2", "0"])
+
+    def test_main_com_arquivo(self) -> None:
+        saida = io.StringIO()
+        with contextlib.redirect_stdout(saida):
+            codigo = main.main(["--arquivo", "exemplos/precos.txt"])
+        self.assertEqual(codigo, 0)
+        self.assertIn("Subsequência: 90 95 110 120", saida.getvalue())
+
+    def test_main_sem_entrada_da_erro(self) -> None:
+        with contextlib.redirect_stderr(io.StringIO()):
+            self.assertEqual(main.main([]), 2)
 
 
 def _crescente(valores: list[int]) -> bool:
